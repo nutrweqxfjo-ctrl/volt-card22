@@ -5,13 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Volt Card Iraq</title>
     
-    <!-- أيقونة الموقع (Favicon & Apple Touch Icon) -->
-    <link rel="icon" type="image/png" href="https://i.ibb.co/XrVH9qG2">
-    <link rel="apple-touch-icon" href="https://i.ibb.co/XrVH9qG2">
+    <!-- إعدادات التطبيق والإضافة للشاشة الرئيسية (PWA) -->
+    <meta name="application-name" content="فولت كارد">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="فولت كارد">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" id="themeColorMeta" content="#0f172a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E">
+    <link id="dynamicManifest" rel="manifest">
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
@@ -57,6 +64,9 @@
         .loader-overlay.hidden { opacity: 0; visibility: hidden; }
         .loader-content { text-align: center; color: var(--text-main); }
         .loader-icon { font-size: 4rem; color: var(--primary); margin-bottom: 15px; animation: pulse-glow 0.8s infinite alternate; filter: drop-shadow(0 0 15px var(--primary)); }
+        .brand-logo-img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; box-shadow: 0 0 12px rgba(139, 92, 246, 0.5); border: 1px solid rgba(139, 92, 246, 0.45); flex-shrink: 0; }
+        .loader-logo-img { width: 84px; height: 84px; border-radius: 22px; object-fit: cover; margin: 0 auto 14px; display: block; box-shadow: 0 0 24px rgba(139, 92, 246, 0.65); border: 2px solid rgba(139, 92, 246, 0.6); animation: pulse-glow 1s infinite alternate; }
+        #storeLockScreen { background: var(--bg-color); z-index: 999990; flex-direction: column; padding: 25px; text-align: center; }
         @keyframes pulse-glow { 0% { transform: scale(1); filter: drop-shadow(0 0 10px var(--primary)); } 100% { transform: scale(1.1); filter: drop-shadow(0 0 25px var(--primary)); } }
         .loader-content h2 { font-weight: 900; letter-spacing: 1px; text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
 
@@ -77,9 +87,10 @@
 
         .slider-wrapper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 15px; padding: 10px 20px; margin-bottom: 10px; }
         .slider-wrapper::-webkit-scrollbar { display: none; }
-        .slide { min-width: 100%; height: 150px; scroll-snap-align: center; border-radius: 16px; position: relative; overflow: hidden; background: linear-gradient(45deg, var(--primary), #ec4899); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .slide { min-width: 100%; height: 155px; scroll-snap-align: center; border-radius: 16px; position: relative; overflow: hidden; background: linear-gradient(45deg, var(--primary), #ec4899); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.2); border: 1px solid var(--border-color); }
         @media (min-width: 768px) { .slide { min-width: calc(50% - 7.5px); } }
-        .slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; mix-blend-mode: overlay; position: absolute;}
+        .slide img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .slide.has-text img { opacity: 0.55; }
         .slide-content { position: relative; z-index: 2; text-align: center; color: white; padding: 15px;}
         .slide-content h3 { font-size: 1.4rem; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 5px;}
         .slide-content p { font-size: 0.9rem; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
@@ -171,15 +182,25 @@
         .admin-nav { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 10px; scroll-behavior: smooth; }
         .admin-nav::-webkit-scrollbar { display: none; }
         .admin-nav button { flex-shrink: 0; font-size: 0.85rem; padding: 8px 15px; border-radius: 8px; border: none; color: white; font-weight: bold; cursor: pointer; }
+
+
     </style>
 </head>
 <body>
 
     <div id="loader" class="loader-overlay">
         <div class="loader-content">
-            <i class="fa-solid fa-bolt loader-icon"></i>
+            <img id="loaderLogoImg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" alt="Volt Card Logo" class="loader-logo-img">
             <h2 data-i18n="logo">فولت كارد</h2>
             <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted); font-weight: bold;">أهلا وسهلا بك في فولت كارد</p>
+        </div>
+    </div>
+
+    <div id="storeLockScreen" class="loader-overlay hidden">
+        <div style="width:100%;max-width:400px;background:var(--card-bg);border-radius:22px;padding:30px 24px;border:1px solid var(--border-color);box-shadow:var(--neon-glow-strong);">
+            <img id="lockLogoImg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" alt="Volt Card Logo" class="loader-logo-img">
+            <h2 id="storeLockTitle" style="font-weight:900;color:var(--text-main);margin-bottom:8px;">التطبيق مقفل مؤقتاً</h2>
+            <p id="storeLockMessage" style="color:var(--text-muted);font-size:0.9rem;line-height:1.6;">المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً.</p>
         </div>
     </div>
 
@@ -214,7 +235,16 @@
     </div>
 
     <header>
-        <a href="#" class="logo" onclick="switchView('home'); window.scrollTo(0,0)"><i class="fa-solid fa-bolt"></i> <span data-i18n="logo">فولت كارد</span></a>
+        <a href="#" class="logo" onclick="switchView('home'); window.scrollTo(0,0)">
+            <img id="headerLogoImg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" alt="Volt Card" class="brand-logo-img">
+            <span data-i18n="logo">فولت كارد</span>
+        </a>
+        <div class="header-actions" style="display:flex;align-items:center;gap:8px;">
+            <button id="headerInstallBtn" onclick="triggerInstallApp()" style="display:none;background:rgba(139,92,246,0.14);color:var(--primary);border:1px solid rgba(139,92,246,0.4);border-radius:10px;padding:6px 11px;font-size:0.78rem;font-weight:800;cursor:pointer;align-items:center;gap:5px;">
+                <i class="fa-solid fa-download" style="font-size:0.85rem;margin:0;color:var(--primary);"></i>
+                <span>تثبيت</span>
+            </button>
+        </div>
     </header>
 
     <div id="home-section">
@@ -225,21 +255,7 @@
             </div>
         </div>
 
-        <div class="slider-wrapper" id="heroSlider">
-            <div class="slide">
-                <img src="https://i.ibb.co/wr7mHdYG/images-18.jpg" alt="ببجي">
-                <div class="slide-content">
-                    <h3 data-i18n="slide1Title">عروض الشدات 🔥</h3>
-                    <p data-i18n="slide1Desc">أكواد جاهزة للشحن</p>
-                </div>
-            </div>
-            <div class="slide" style="background: linear-gradient(45deg, #10b981, #3b82f6);">
-                <div class="slide-content">
-                    <h3 data-i18n="slide3Title">خصم 50% 🏷️</h3>
-                    <p data-i18n="slide3Desc">على جميع الخدمات لفترة محدودة</p>
-                </div>
-            </div>
-        </div>
+        <div class="slider-wrapper" id="heroSlider" style="display: none;"></div>
 
         <div class="categories-scroll" id="categories-container">
             <div class="filter-chip active" onclick="filterProducts('all')" data-i18n="catAll">الكل</div>
@@ -263,44 +279,6 @@
         </section>
     </div>
 
-    <!-- قسم تجميع النقاط -->
-    <div id="points-section" class="inbox-container" style="display: none;">
-        <h2 class="section-divider" style="margin-bottom: 25px;"><i class="fa-solid fa-coins" style="color: var(--warning);"></i> نظام النقاط والمكافآت</h2>
-        
-        <div style="text-align: center; padding: 30px 20px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); margin-bottom: 25px; box-shadow: var(--neon-glow);">
-            <h3 style="color: var(--text-muted); font-size: 1rem; margin-bottom: 10px;">رصيد نقاطك الحالي</h3>
-            <div style="font-size: 3.5rem; font-weight: 900; color: var(--warning); display: flex; align-items: center; justify-content: center; gap: 10px;">
-                <span id="pointsDisplay">0</span> <i class="fa-solid fa-circle-dollar-to-slot"></i>
-            </div>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">اجمع النقاط واستبدلها ببطاقات مجانية لاحقاً!</p>
-        </div>
-
-        <h3 class="section-divider" style="font-size: 1.1rem; border-color: var(--success);"><i class="fa-solid fa-gift" style="color: var(--success);"></i> طرق الحصول على النقاط</h3>
-        
-        <div style="display: grid; gap: 15px;">
-            <div style="background: var(--input-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 15px;">
-                <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                </div>
-                <div style="flex-grow: 1;">
-                    <h4 style="color: var(--text-main); margin-bottom: 5px; font-size: 0.95rem;">الشراء من المتجر</h4>
-                    <p style="color: var(--text-muted); font-size: 0.8rem;">احصل على نقاط ومكافآت مع كل طلب شراء يتم الموافقة عليه من الإدارة.</p>
-                </div>
-            </div>
-
-            <div style="background: var(--input-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 15px;">
-                <div style="background: rgba(139, 92, 246, 0.1); color: var(--primary); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
-                    <i class="fa-solid fa-calendar-check"></i>
-                </div>
-                <div style="flex-grow: 1;">
-                    <h4 style="color: var(--text-main); margin-bottom: 5px; font-size: 0.95rem;">المكافأة اليومية</h4>
-                    <p style="color: var(--text-muted); font-size: 0.8rem;">ادخل للموقع يومياً لتحصل على 10 نقاط مجانية.</p>
-                </div>
-                <button onclick="claimDailyPoints()" style="background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 10px rgba(139,92,246,0.3);">استلام</button>
-            </div>
-        </div>
-    </div>
-
     <div id="inbox-section" class="inbox-container" style="display: none;">
         <h2 class="section-divider" style="margin-bottom: 25px;"><i class="fa-solid fa-envelope-open-text" style="color: var(--primary);"></i> <span data-i18n="myOrdersTitle">صندوق الرسائل والطلبات</span></h2>
         <div id="myOrdersList"></div>
@@ -320,6 +298,8 @@
         <div class="admin-nav">
             <button onclick="switchAdminTab('orders')" style="background: var(--primary);">📦 الطلبات</button>
             <button onclick="switchAdminTab('cards')" style="background: var(--warning);">🏷️ البطاقات</button>
+            <button onclick="switchAdminTab('banners')" style="background: #ec4899;">🖼️ البنرات</button>
+            <button onclick="switchAdminTab('app')" style="background: #6366f1;">📱 التطبيق واللوك</button>
             <button onclick="switchAdminTab('visits')" style="background: var(--success);">📡 الزيارات</button>
             <button onclick="switchAdminTab('banned')" style="background: var(--danger);">🚫 المحظورين</button>
         </div>
@@ -375,6 +355,75 @@
             <div id="adminCardsList" style="display: grid; grid-template-columns: 1fr; gap: 10px;"></div>
         </div>
 
+        <div id="adminBannersTab" style="display: none; margin-top: 20px;">
+            <div style="background: var(--input-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border-color);">
+                <h3 style="color: #ec4899; margin-bottom: 15px;"><i class="fa-solid fa-image"></i> نشر بنر جديد برابط مباشر</h3>
+                <form id="addBannerForm">
+                    <div class="form-group">
+                        <label class="form-label">رابط صورة البنر المباشر (URL)</label>
+                        <input type="url" id="bannerImgUrl" class="form-input" placeholder="https://i.ibb.co/..." dir="ltr" required oninput="previewBannerUrl(this.value)">
+                        <img id="bannerUrlPreview" src="" style="display:none; width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border-color);" onerror="this.style.display='none'">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">عنوان البنر (اختياري)</label>
+                        <input type="text" id="bannerTitle" class="form-input" placeholder="مثال: عروض الشدات 🔥">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف قصير (اختياري)</label>
+                        <input type="text" id="bannerDesc" class="form-input" placeholder="مثال: خصم لفترة محدودة">
+                    </div>
+                    <button type="submit" class="btn-submit" id="addBannerBtn" style="background: #ec4899;">➕ نشر البنر في المتجر</button>
+                </form>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 class="section-divider" style="margin: 0; border-right-color: #ec4899;"><i class="fa-solid fa-images" style="color: #ec4899;"></i> البنرات المنشورة حالياً</h3>
+                <button onclick="loadAdminBanners()" class="btn-submit" style="background: var(--input-bg); color: #ec4899; border: 1px solid #ec4899; margin: 0; width: auto; padding: 5px 15px; font-size: 0.9rem;">تحديث <i class="fa-solid fa-rotate"></i></button>
+            </div>
+            <div id="adminBannersList" style="display: grid; grid-template-columns: 1fr; gap: 12px;"></div>
+        </div>
+
+        <div id="adminAppTab" style="display: none; margin-top: 20px;">
+            <div style="background: var(--input-bg); padding: 16px; border-radius: 12px; margin-bottom: 18px; border: 1px solid var(--border-color);">
+                <h3 style="color: #6366f1; margin-bottom: 14px;"><i class="fa-solid fa-mobile-screen-button"></i> هوية التطبيق والشاشة الرئيسية</h3>
+                <form id="appSettingsForm">
+                    <div class="form-group">
+                        <label class="form-label">اسم التطبيق (يظهر عند الإضافة للشاشة الرئيسية)</label>
+                        <input type="text" id="adminAppName" class="form-input" placeholder="فولت كارد" value="فولت كارد">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رابط اللوكو الاحترافي المباشر (اختياري - يترك الافتراضي إن كان فارغاً)</label>
+                        <input type="url" id="adminLogoUrl" class="form-input" placeholder="https://i.ibb.co/..." dir="ltr" oninput="previewAdminLogo(this.value)">
+                        <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+                            <img id="adminLogoPreview" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E" style="width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid var(--border-color);" onerror="this.src='data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E'">
+                            <span style="font-size:0.8rem;color:var(--text-muted);">معاينة أيقونة التطبيق</span>
+                        </div>
+                    </div>
+
+                    <hr style="border:0;border-top:1px solid var(--border-color);margin:18px 0;">
+
+                    <h3 style="color: var(--danger); margin-bottom: 12px;"><i class="fa-solid fa-lock"></i> التحكم بلوك (قفل) التطبيق</h3>
+                    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card-bg);padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);margin-bottom:14px;">
+                        <div>
+                            <div style="font-weight:800;font-size:0.95rem;">تفعيل قفل التطبيق للزوار</div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);">عند التفعيل يظهر شاشة اللوك للمستخدمين (والأدمن يبقى قادراً على الإدارة)</div>
+                        </div>
+                        <input type="checkbox" id="adminAppLocked" style="width:22px;height:22px;accent-color:var(--danger);cursor:pointer;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">عنوان شاشة اللوك</label>
+                        <input type="text" id="adminLockTitle" class="form-input" placeholder="التطبيق مقفل مؤقتاً" value="التطبيق مقفل مؤقتاً">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رسالة شاشة اللوك للزوار</label>
+                        <input type="text" id="adminLockMsg" class="form-input" placeholder="المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً." value="المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً.">
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="saveAppSettingsBtn" style="background:#6366f1;">💾 حفظ إعدادات التطبيق واللوك</button>
+                </form>
+            </div>
+        </div>
+
         <div id="adminVisitsTab" style="display: none; margin-top: 20px;">
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;" id="statsDashboard">
                 <div style="background: var(--input-bg); border: 1px solid var(--primary); padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
@@ -418,10 +467,6 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <span data-i18n="navSearch">بحث</span>
         </a>
-        <a class="nav-item" onclick="setActiveNav(this); switchView('points'); fetchUserPointsUI();">
-            <i class="fa-solid fa-coins"></i>
-            <span>النقاط</span>
-        </a>
         <a class="nav-item" onclick="setActiveNav(this); switchView('inbox'); renderMyOrders();">
             <i class="fa-solid fa-envelope"></i>
             <span data-i18n="navOrders">رسائلي</span>
@@ -440,57 +485,12 @@
 
     <div class="sheet-overlay" id="sheetOverlay" onclick="closeAllSheets()"></div>
 
-    <!-- نافذة تسجيل الدخول -->
-    <div class="bottom-sheet" id="loginSheet">
-        <div class="sheet-drag-handle"></div>
-        <div class="sheet-content">
-            <div id="loginSection">
-                <h2 class="sheet-title">أهلاً بك في فولت كارد</h2>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">سجل دخولك أو أنشئ حساباً جديداً لتتمكن من تجميع النقاط والفوز بالهدايا!</p>
-                
-                <form id="userAuthForm">
-                    <div class="form-group">
-                        <label class="form-label">البريد الإلكتروني</label>
-                        <input type="email" id="userEmail" class="form-input" required dir="ltr" placeholder="example@gmail.com">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">كلمة المرور (6 أحرف أو أكثر)</label>
-                        <input type="password" id="userPassword" class="form-input" required dir="ltr" placeholder="••••••••">
-                    </div>
-                    <button type="submit" class="btn-submit" id="authBtn">تسجيل الدخول / إنشاء حساب</button>
-                </form>
-                <div id="authErrorMsg" style="color: var(--danger); font-size: 0.85rem; margin-top: 10px; display: none; text-align: center; word-break: break-word;"></div>
-            </div>
-
-            <div id="verifyEmailSection" style="display: none; text-align: center; padding: 20px 0;">
-                <i class="fa-solid fa-envelope-open-text" style="font-size: 4rem; color: var(--warning); margin-bottom: 15px;"></i>
-                <h3 style="color: var(--warning); margin-bottom: 10px;">يرجى تأكيد بريدك الإلكتروني!</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
-                    لقد أرسلنا رابط التحقق إلى إيميلك. يرجى فتح الإيميل والضغط على الرابط لتفعيل حسابك.
-                </p>
-                <button onclick="checkEmailVerification()" class="btn-submit" style="background: var(--input-bg); color: var(--success); border: 1px solid var(--success); margin-bottom: 10px;">لقد قمت بالتأكيد، تحديث الصفحة <i class="fa-solid fa-rotate"></i></button>
-                <button onclick="resendVerificationEmail()" style="background: transparent; border: none; color: var(--primary); text-decoration: underline; cursor: pointer; font-weight: bold;">إرسال الرابط مجدداً</button>
-            </div>
-        </div>
-    </div>
-
     <!-- نافذة الإعدادات -->
     <div class="bottom-sheet" id="settingsSheet">
         <div class="sheet-drag-handle"></div>
         <div class="sheet-content">
             <h2 class="sheet-title" data-i18n="settings">الإعدادات</h2>
             
-            <div id="settingsProfileSection" style="display: none; background: var(--input-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border-color); text-align: center;">
-                <i class="fa-solid fa-circle-user" style="font-size: 3rem; color: var(--primary); margin-bottom: 10px;"></i>
-                <h3 id="settingsEmail" style="color: var(--text-main); margin-bottom: 15px; font-size: 1.1rem; word-break: break-all;"></h3>
-                <button onclick="userLogout()" style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); padding: 10px 20px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer;"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button>
-            </div>
-            
-            <div id="settingsLoginPrompt" style="display: block; background: var(--input-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border-color); text-align: center;">
-                <p style="color: var(--text-muted); margin-bottom: 10px; font-weight: bold;">قم بتسجيل الدخول لحفظ نقاطك وطلباتك</p>
-                <button onclick="closeAllSheets(); openSheet('loginSheet');" class="btn-submit" style="margin-top: 0; padding: 10px; border-radius: 8px;"><i class="fa-solid fa-user-plus"></i> تسجيل الدخول الآن</button>
-            </div>
-
             <div class="form-group">
                 <label class="form-label" data-i18n="language">اللغة / Language</label>
                 <select class="form-input" id="langSelect" onchange="changeLanguage(this.value)">
@@ -529,11 +529,13 @@
                 <form id="checkoutForm">
                     <input type="hidden" id="selectedCard">
                     <div class="form-group"><label class="form-label" data-i18n="formName">الاسم الكامل</label><input type="text" id="userName" class="form-input" required></div>
+                    
                     <div class="form-group">
                         <label class="form-label" data-i18n="formTransferPhone">رقم هاتفك (الذي حولت منه)</label>
-                        <input type="tel" id="transferPhone" class="form-input" placeholder="077XXXXXXXX" required dir="ltr" style="text-align: right;">
+                        <input type="tel" id="transferPhone" class="form-input" placeholder="077XXXXXXXX" required dir="ltr" style="text-align: right;" oninput="clearPhoneError()">
                         <span id="phoneErrorMsg" style="color: var(--danger); font-size: 0.8rem; display: none; margin-top: 5px; font-weight: bold;" data-i18n="phoneErrorMsg">يرجى إدخال رقم آسياسيل صحيح (11 رقم).</span>
                     </div>
+
                     <div class="form-group" id="targetAccountGroup" style="display: none;"><label class="form-label" data-i18n="formTargetAccount">يوزر الحساب أو الرابط</label><input type="text" id="targetAccount" class="form-input" style="border-color: var(--warning);"></div>
                     <div class="form-group">
                         <label class="form-label" data-i18n="step3Title">إثبات التحويل</label>
@@ -547,6 +549,7 @@
                     <button type="submit" class="btn-submit" id="submitBtn"><span id="btnText" data-i18n="formSubmit">تأكيد وإرسال الطلب</span></button>
                 </form>
             </div>
+
             <div id="successSection" style="display: none; text-align: center; padding: 20px 0;">
                 <i class="fa-solid fa-circle-check" style="font-size: 60px; color: var(--success); margin-bottom: 15px;"></i>
                 <h3 style="color: var(--success); font-weight: 900; margin-bottom: 10px;" data-i18n="successTitle">تم استلام طلبك!</h3>
@@ -574,6 +577,7 @@
         if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
         const db = firebase.firestore();
         const auth = firebase.auth();
+        auth.languageCode = 'ar';
         
         // 🔒 الحفاظ على جلسة تسجيل الدخول مفتوحة دائماً دون خروج تلقائي
         auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e => console.log(e));
@@ -625,20 +629,217 @@
             { id: 1, category: "mobile", img: "https://i.ibb.co/wr7mHdYG/images-18.jpg", price: 10000, ar: { name: "كود شحن ببجي - 325 شدة", cat: "ألعاب الجوال" }, en: { name: "PUBG Code - 325 UC", cat: "Mobile" } }
         ];
 
-        let products = []; 
+        let products = []; let banners = []; 
         const allCategoriesList = [{ id: 'mobile', key: 'catMobile' }, { id: 'boosting', key: 'catBoost' }, { id: 'stores', key: 'catStores' }, { id: 'console', key: 'catConsole' }, { id: 'pc', key: 'catPc' }];
         let currentLang = localStorage.getItem('lang') || 'ar'; let currentTheme = localStorage.getItem('theme') || 'dark';
         let myOrdersHistory = JSON.parse(localStorage.getItem('myVoltOrders')) || [];
         let selectedProductCategory = ''; let clientIP = 'غير معروف';
         
-        let hasCheckedAuthOnce = false;
+        function clearPhoneError() {
+            document.getElementById('phoneErrorMsg').style.display = 'none';
+            document.getElementById('transferPhone').style.borderColor = 'var(--border-color)';
+        }
 
-        // ==========================================
-        // 🔐 نظام التسجيل وإدارة ظهور زر الإدارة السفلي
-        // ==========================================
-        auth.onAuthStateChanged(async (user) => {
+
+        const DEFAULT_LOGO_SVG = "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238b5cf6%22/%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22115%22%20fill%3D%22%230f172a%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%22476%22%20height%3D%22476%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%2212%22%20opacity%3D%220.85%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%220.16%22/%3E%3Cpath%20d%3D%22M292%2078L134%20282h104l-18%20152%20158-204H274l18-152z%22%20fill%3D%22url%28%23g%29%22/%3E%3C/svg%3E";
+        let appConfig = {
+            appName: "فولت كارد",
+            logoUrl: "",
+            isLocked: false,
+            lockTitle: "التطبيق مقفل مؤقتاً",
+            lockMessage: "المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً."
+        };
+        let deferredInstallPrompt = null;
+        let manifestBlobUrl = null;
+
+        function getActiveLogoUrl() {
+            return (appConfig.logoUrl && appConfig.logoUrl.trim()) ? appConfig.logoUrl.trim() : DEFAULT_LOGO_SVG;
+        }
+
+        function updatePwaManifest() {
+            const activeName = (appConfig.appName && appConfig.appName.trim()) ? appConfig.appName.trim() : "فولت كارد";
+            const activeIcon = getActiveLogoUrl();
+
+            document.title = activeName;
+            document.querySelectorAll('[data-i18n="logo"]').forEach(el => { el.innerText = activeName; });
+            document.querySelectorAll('.brand-logo-img, .loader-logo-img').forEach(img => {
+                img.src = activeIcon;
+            });
+            const fav = document.querySelector('link[rel="icon"]');
+            const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+            if (fav) fav.href = activeIcon;
+            if (appleIcon) appleIcon.href = activeIcon;
+
+            const manifestObj = {
+                name: activeName,
+                short_name: activeName,
+                start_url: "./",
+                scope: "./",
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#0f172a",
+                orientation: "portrait",
+                icons: [
+                    {
+                        src: activeIcon,
+                        sizes: "192x192",
+                        type: activeIcon.startsWith("data:image/svg+xml") ? "image/svg+xml" : "image/png",
+                        purpose: "any maskable"
+                    },
+                    {
+                        src: activeIcon,
+                        sizes: "512x512",
+                        type: activeIcon.startsWith("data:image/svg+xml") ? "image/svg+xml" : "image/png",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+
+            if (manifestBlobUrl) URL.revokeObjectURL(manifestBlobUrl);
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            manifestBlobUrl = URL.createObjectURL(blob);
+            const manifestLink = document.getElementById("dynamicManifest");
+            if (manifestLink) manifestLink.setAttribute("href", manifestBlobUrl);
+        }
+
+        function applyAppLockState() {
+            const lockScreen = document.getElementById("storeLockScreen");
+            if (!lockScreen) return;
+            const isAdminUser = !!(auth.currentUser && auth.currentUser.email && auth.currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+            const isAdminViewVisible = document.getElementById("admin-section").style.display === "block";
+
+            if (appConfig.isLocked && !isAdminUser && !isAdminViewVisible) {
+                document.getElementById("storeLockTitle").innerText = appConfig.lockTitle || "التطبيق مقفل مؤقتاً";
+                document.getElementById("storeLockMessage").innerText = appConfig.lockMessage || "المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً.";
+                lockScreen.classList.remove("hidden");
+                lockScreen.style.display = "flex";
+            } else {
+                lockScreen.classList.add("hidden");
+                lockScreen.style.display = "none";
+            }
+        }
+
+        async function loadAppConfigFromFirebase() {
+            const cached = localStorage.getItem("volt_app_config");
+            if (cached) {
+                try {
+                    appConfig = { ...appConfig, ...JSON.parse(cached) };
+                    updatePwaManifest();
+                    applyAppLockState();
+                } catch (e) {}
+            }
+            try {
+                const docSnap = await db.collection("settings").doc("app_config").get();
+                if (docSnap.exists) {
+                    appConfig = { ...appConfig, ...docSnap.data() };
+                    localStorage.setItem("volt_app_config", JSON.stringify(appConfig));
+                    updatePwaManifest();
+                    applyAppLockState();
+                } else {
+                    updatePwaManifest();
+                }
+            } catch (e) {
+                console.log("App config load note:", e);
+                updatePwaManifest();
+            }
+        }
+
+        function isStandaloneMode() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function refreshInstallUi() {
+            const headerBtn = document.getElementById("headerInstallBtn");
+            if (!headerBtn) return;
+
+            if (isStandaloneMode()) {
+                headerBtn.style.display = "none";
+                return;
+            }
+
+            headerBtn.style.display = "inline-flex";
+        }
+
+        async function triggerInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                if (choiceResult && choiceResult.outcome === "accepted") {
+                    refreshInstallUi();
+                    showToast("تمت إضافة التطبيق إلى الشاشة الرئيسية! 📱");
+                }
+                return;
+            }
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (isIos) {
+                alert("لإضافة التطبيق إلى الشاشة الرئيسية في الآيفون: اضغط زر المشاركة (مربع بسهم للأعلى) في أسفل المتصفح ثم اختر (إضافة إلى الشاشة الرئيسية).");
+            } else {
+                alert("لإضافة الموقع إلى الشاشة الرئيسية: افتح قائمة المتصفح (⋮) واختر (إضافة إلى الشاشة الرئيسية / Install App).");
+            }
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            refreshInstallUi();
+        });
+
+        window.addEventListener("appinstalled", () => {
+            deferredInstallPrompt = null;
+            refreshInstallUi();
+        });
+
+        function previewAdminLogo(url) {
+            const preview = document.getElementById("adminLogoPreview");
+            if (!preview) return;
+            const trimmed = (url || "").trim();
+            preview.src = (trimmed.startsWith("http://") || trimmed.startsWith("https://")) ? trimmed : DEFAULT_LOGO_SVG;
+        }
+
+        function populateAdminAppForm() {
+            document.getElementById("adminAppName").value = appConfig.appName || "فولت كارد";
+            document.getElementById("adminLogoUrl").value = appConfig.logoUrl || "";
+            document.getElementById("adminAppLocked").checked = !!appConfig.isLocked;
+            document.getElementById("adminLockTitle").value = appConfig.lockTitle || "التطبيق مقفل مؤقتاً";
+            document.getElementById("adminLockMsg").value = appConfig.lockMessage || "المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً.";
+            previewAdminLogo(appConfig.logoUrl || "");
+        }
+
+        document.getElementById("appSettingsForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("saveAppSettingsBtn");
+            const origText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "⏳ جاري الحفظ...";
+
+            try {
+                const updated = {
+                    appName: document.getElementById("adminAppName").value.trim() || "فولت كارد",
+                    logoUrl: document.getElementById("adminLogoUrl").value.trim(),
+                    isLocked: document.getElementById("adminAppLocked").checked,
+                    lockTitle: document.getElementById("adminLockTitle").value.trim() || "التطبيق مقفل مؤقتاً",
+                    lockMessage: document.getElementById("adminLockMsg").value.trim() || "المتجر متوقف مؤقتاً للصيانة أو التحديث. سنعود قريباً."
+                };
+
+                await db.collection("settings").doc("app_config").set(updated, { merge: true });
+                appConfig = updated;
+                localStorage.setItem("volt_app_config", JSON.stringify(appConfig));
+                updatePwaManifest();
+                applyAppLockState();
+                showToast("تم حفظ إعدادات التطبيق واللوك! 📱");
+            } catch (err) {
+                console.error(err);
+                alert("حدث خطأ أثناء حفظ الإعدادات.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = origText;
+            }
+        });
+
+        // إدارة ظهور زر الإدارة للأدمن فقط
+        auth.onAuthStateChanged((user) => {
             const adminBtn = document.getElementById('adminNavBtn');
-            
             if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
                 if (adminBtn) adminBtn.style.display = 'flex';
             } else {
@@ -648,218 +849,8 @@
                     setActiveNav(document.querySelectorAll('.nav-item')[0]);
                 }
             }
-
-            if (user) {
-                document.getElementById('settingsProfileSection').style.display = 'block';
-                document.getElementById('settingsLoginPrompt').style.display = 'none';
-                document.getElementById('settingsEmail').innerText = user.email;
-                
-                try { await user.reload(); } catch (e) { console.log('reload error', e); }
-                const currentUser = auth.currentUser || user;
-
-                if (!currentUser.emailVerified) {
-                    document.getElementById('loginSection').style.display = 'none';
-                    document.getElementById('verifyEmailSection').style.display = 'block';
-                    if (!hasCheckedAuthOnce) setTimeout(() => openSheet('loginSheet'), 1000);
-                } else {
-                    fetchUserPointsUI();
-                    if (document.getElementById('loginSheet').classList.contains('active')) closeAllSheets();
-                }
-            } else {
-                document.getElementById('settingsProfileSection').style.display = 'none';
-                document.getElementById('settingsLoginPrompt').style.display = 'block';
-                document.getElementById('loginSection').style.display = 'block';
-                document.getElementById('verifyEmailSection').style.display = 'none';
-                
-                if (!hasCheckedAuthOnce) {
-                    setTimeout(() => openSheet('loginSheet'), 1500);
-                }
-            }
-            hasCheckedAuthOnce = true;
+            applyAppLockState();
         });
-
-        function isInvalidCredentialError(error) {
-            if (!error) return false;
-            const code = error.code || '';
-            const text = (error.message || '') + ' ' + code;
-            return (
-                code === 'auth/user-not-found' ||
-                code === 'auth/invalid-login-credentials' ||
-                code === 'auth/invalid-credential' ||
-                code === 'auth/internal-error' ||
-                text.includes('INVALID_LOGIN_CREDENTIALS') ||
-                text.includes('EMAIL_NOT_FOUND') ||
-                text.includes('INVALID_CREDENTIAL')
-            );
-        }
-
-        function friendlyAuthError(error) {
-            const code = (error && error.code) || '';
-            const text = ((error && error.message) || '') + ' ' + code;
-            if (code === 'auth/invalid-email' || text.includes('INVALID_EMAIL')) return 'البريد الإلكتروني غير صالح.';
-            if (code === 'auth/weak-password' || text.includes('WEAK_PASSWORD')) return 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف أو أكثر.';
-            if (code === 'auth/email-already-in-use' || text.includes('EMAIL_EXISTS')) return 'الحساب موجود بالفعل، كلمة المرور التي أدخلتها غير صحيحة.';
-            if (code === 'auth/wrong-password') return 'كلمة المرور غير صحيحة.';
-            if (code === 'auth/too-many-requests' || text.includes('TOO_MANY_ATTEMPTS')) return 'محاولات كثيرة، يرجى الانتظار قليلاً ثم المحاولة مجدداً.';
-            if (code === 'auth/network-request-failed') return 'مشكلة في الاتصال بالإنترنت، حاول مجدداً.';
-            if (code === 'auth/operation-not-allowed' || text.includes('OPERATION_NOT_ALLOWED')) return 'تسجيل الدخول بالإيميل غير مفعّل في إعدادات Firebase.';
-            if (code === 'auth/unauthorized-domain' || text.includes('UNAUTHORIZED_DOMAIN')) return 'هذا الدومين غير مصرّح به في إعدادات Firebase.';
-            if (code === 'auth/user-disabled') return 'تم تعطيل هذا الحساب.';
-            return 'حدث خطأ غير متوقع، حاول مجدداً.';
-        }
-
-        function showAuthError(msg) {
-            const errorDiv = document.getElementById('authErrorMsg');
-            errorDiv.innerText = msg;
-            errorDiv.style.display = 'block';
-        }
-
-        document.getElementById('userAuthForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('userEmail').value.trim();
-            const pass = document.getElementById('userPassword').value;
-            const btn = document.getElementById('authBtn');
-            const errorDiv = document.getElementById('authErrorMsg');
-            
-            errorDiv.style.display = 'none';
-
-            if (pass.length < 6) {
-                showAuthError('كلمة المرور يجب أن تكون 6 أحرف أو أكثر.');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerText = '⏳ جاري التحقق...';
-
-            try {
-                await auth.signInWithEmailAndPassword(email, pass);
-                closeAllSheets();
-                showToast('تم تسجيل الدخول بنجاح!');
-            } catch (error) {
-                if (error.code === 'auth/wrong-password') {
-                    showAuthError('كلمة المرور غير صحيحة.');
-                } else if (isInvalidCredentialError(error)) {
-                    try {
-                        const userCred = await auth.createUserWithEmailAndPassword(email, pass);
-
-                        try { await userCred.user.sendEmailVerification(); } 
-                        catch (verErr) { console.log('verification email error', verErr); }
-
-                        try {
-                            await db.collection('users').doc(userCred.user.uid).set({
-                                email: email,
-                                points: 0,
-                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                            });
-                        } catch (dbErr) { console.log('users doc error', dbErr); }
-
-                        document.getElementById('loginSection').style.display = 'none';
-                        document.getElementById('verifyEmailSection').style.display = 'block';
-                        showToast('تم إنشاء الحساب! يرجى فحص إيميلك.');
-                    } catch (createError) {
-                        showAuthError(friendlyAuthError(createError));
-                    }
-                } else {
-                    showAuthError(friendlyAuthError(error));
-                }
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'تسجيل الدخول / إنشاء حساب';
-            }
-        });
-
-        async function checkEmailVerification() {
-            if (auth.currentUser) {
-                try {
-                    await auth.currentUser.reload();
-                } catch (e) { console.log(e); }
-                if (auth.currentUser.emailVerified) {
-                    showToast('تم التحقق بنجاح! ✅');
-                    closeAllSheets();
-                    fetchUserPointsUI();
-                } else {
-                    showToast('لم تقم بتأكيد الإيميل بعد!', 'error');
-                }
-            }
-        }
-
-        async function resendVerificationEmail() {
-            if (auth.currentUser) {
-                try {
-                    await auth.currentUser.sendEmailVerification();
-                    showToast('تم إرسال الرابط مجدداً! افحص صندوق الوارد.');
-                } catch(e) {
-                    showToast('يرجى الانتظار قليلاً قبل طلب رابط جديد.', 'error');
-                }
-            }
-        }
-
-        async function fetchUserPointsUI() {
-            if(!auth.currentUser) {
-                document.getElementById('pointsDisplay').innerText = "0";
-                return;
-            }
-            try {
-                const doc = await db.collection('users').doc(auth.currentUser.uid).get();
-                if (doc.exists) {
-                    document.getElementById('pointsDisplay').innerText = doc.data().points || 0;
-                }
-            } catch(e) { console.error("خطأ في جلب النقاط", e); }
-        }
-
-        async function claimDailyPoints() {
-            if(!auth.currentUser) {
-                showToast('يجب تسجيل الدخول أولاً!', 'error');
-                setTimeout(() => openSheet('loginSheet'), 1000);
-                return;
-            }
-            if(!auth.currentUser.emailVerified) {
-                showToast('يرجى تأكيد إيميلك أولاً!', 'error');
-                openSheet('loginSheet');
-                return;
-            }
-            
-            const today = new Date().toDateString();
-            const lastClaim = localStorage.getItem('last_daily_claim_' + auth.currentUser.uid);
-            
-            if (lastClaim === today) {
-                showToast('لقد استلمت مكافأتك اليوم، عد غداً! ⏳', 'error');
-                return;
-            }
-            
-            try {
-                const userRef = db.collection('users').doc(auth.currentUser.uid);
-                await db.runTransaction(async (transaction) => {
-                    const userDoc = await transaction.get(userRef);
-                    if (userDoc.exists) {
-                        const newPoints = (userDoc.data().points || 0) + 10;
-                        transaction.update(userRef, { points: newPoints });
-                    } else {
-                        transaction.set(userRef, {
-                            email: auth.currentUser.email,
-                            points: 10,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                    }
-                });
-                
-                localStorage.setItem('last_daily_claim_' + auth.currentUser.uid, today);
-                showToast('تمت إضافة 10 نقاط لرصيدك! 🎉');
-                fetchUserPointsUI();
-                triggerConfetti();
-            } catch (error) {
-                showToast('حدث خطأ، حاول مجدداً', 'error');
-            }
-        }
-
-        async function userLogout() {
-            await auth.signOut();
-            closeAllSheets();
-            showToast('تم تسجيل الخروج');
-            document.getElementById('pointsDisplay').innerText = "0";
-            switchView('home');
-            setActiveNav(document.querySelectorAll('.nav-item')[0]);
-        }
 
         function saveOrderToHistory(orderName, orderId) {
             myOrdersHistory = JSON.parse(localStorage.getItem('myVoltOrders')) || [];
@@ -870,7 +861,10 @@
 
         async function checkBanAndTrack() {
             try {
-                const r = await fetch('https://api.ipify.org?format=json');
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3000);
+                const r = await fetch('https://api.ipify.org?format=json', { signal: controller.signal });
+                clearTimeout(timeoutId);
                 const data = await r.json();
                 clientIP = data.ip;
 
@@ -893,7 +887,58 @@
             } catch(e) { console.log(e); return true; } 
         }
 
+        function renderBanners() {
+            const slider = document.getElementById('heroSlider');
+            if (!slider) return;
+            if (!banners || banners.length === 0) {
+                slider.innerHTML = '';
+                slider.style.display = 'none';
+                return;
+            }
+            slider.style.display = 'flex';
+            slider.innerHTML = banners.map(b => {
+                const hasText = (b.title && b.title.trim() !== '') || (b.desc && b.desc.trim() !== '');
+                return `
+                    <div class="slide ${hasText ? 'has-text' : ''}">
+                        <img src="${b.imgUrl}" alt="${b.title || 'Banner'}">
+                        ${hasText ? `
+                        <div class="slide-content">
+                            ${b.title ? `<h3>${b.title}</h3>` : ''}
+                            ${b.desc ? `<p>${b.desc}</p>` : ''}
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadBannersFromFirebase() {
+            const cachedBanners = localStorage.getItem('volt_cached_banners');
+            if (cachedBanners) {
+                try {
+                    banners = JSON.parse(cachedBanners);
+                    renderBanners();
+                } catch (e) {}
+            }
+            try {
+                const snapshot = await db.collection("banners").orderBy("createdAt", "desc").get();
+                banners = [];
+                snapshot.forEach(doc => { banners.push(doc.data()); });
+                localStorage.setItem('volt_cached_banners', JSON.stringify(banners));
+                renderBanners();
+            } catch (e) {
+                console.error("خطأ في جلب البنرات:", e);
+            }
+        }
+
         async function loadProductsFromFirebase() {
+            const cached = localStorage.getItem('volt_cached_products');
+            if (cached) {
+                try {
+                    products = JSON.parse(cached);
+                    applyLanguage(currentLang);
+                    hideLoader();
+                } catch (e) {}
+            }
             try {
                 const snapshot = await db.collection("products").get();
                 if (snapshot.empty) {
@@ -905,7 +950,22 @@
                     products = [];
                     snapshot.forEach(doc => { products.push(doc.data()); });
                 }
-            } catch (e) { products = [...defaultProducts]; }
+                localStorage.setItem('volt_cached_products', JSON.stringify(products));
+                applyLanguage(currentLang);
+            } catch (e) {
+                if (!products.length) {
+                    products = [...defaultProducts];
+                    applyLanguage(currentLang);
+                }
+            }
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('loader');
+            if (loader && !loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                setTimeout(() => loader.style.display = 'none', 300);
+            }
         }
         
         function triggerConfetti() {
@@ -934,12 +994,11 @@
             document.getElementById('home-section').style.display = 'none';
             document.getElementById('inbox-section').style.display = 'none';
             document.getElementById('admin-section').style.display = 'none';
-            document.getElementById('points-section').style.display = 'none';
             
             if (viewName === 'home') document.getElementById('home-section').style.display = 'block';
             else if (viewName === 'inbox') document.getElementById('inbox-section').style.display = 'block';
             else if (viewName === 'admin') document.getElementById('admin-section').style.display = 'block';
-            else if (viewName === 'points') document.getElementById('points-section').style.display = 'block';
+            applyAppLockState();
         }
 
         function setActiveNav(element) {
@@ -948,26 +1007,29 @@
         }
 
         async function init() { 
+            document.getElementById('langSelect').value = currentLang; 
+            document.getElementById('themeSelect').value = currentTheme; 
+            applyTheme(currentTheme);
+            updatePwaManifest();
+            refreshInstallUi();
+
+            // مهلة أمان قصوى 1.5 ثانية لإخفاء شاشة التحميل حتى لو كان الإنترنت بطيئاً
+            const safetyTimer = setTimeout(hideLoader, 1500);
+
+            // فحص الحظر وتسجيل الزيارة بالخلفية دون حجب واجهة الموقع
+            checkBanAndTrack().catch(e => console.log(e));
+
             try {
-                const isAllowed = await checkBanAndTrack();
-                if (!isAllowed) return; 
-
-                document.getElementById('langSelect').value = currentLang; 
-                document.getElementById('themeSelect').value = currentTheme; 
-                applyTheme(currentTheme); 
-
-                await loadProductsFromFirebase();
-                applyLanguage(currentLang); 
+                await Promise.all([loadProductsFromFirebase(), loadBannersFromFirebase(), loadAppConfigFromFirebase()]);
             } catch (err) {
                 console.error("خطأ في التهيئة:", err);
-                products = [...defaultProducts];
-                applyLanguage(currentLang);
-            } finally {
-                const loader = document.getElementById('loader');
-                if (loader) {
-                    loader.classList.add('hidden');
-                    setTimeout(() => loader.style.display = 'none', 500);
+                if (!products.length) {
+                    products = [...defaultProducts];
+                    applyLanguage(currentLang);
                 }
+            } finally {
+                clearTimeout(safetyTimer);
+                hideLoader();
             }
         }
 
@@ -978,6 +1040,7 @@
         function applyLanguage(lang) {
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            auth.languageCode = lang;
             document.querySelectorAll('[data-i18n]').forEach(el => { el.innerText = translations[lang][el.getAttribute('data-i18n')]; });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = translations[lang][el.getAttribute('data-i18n-placeholder')]; });
             const activeCategoryBtn = Array.from(document.querySelectorAll('.filter-chip')).find(b => b.classList.contains('active'));
@@ -1177,11 +1240,15 @@
         function switchAdminTab(tab) {
             document.getElementById('adminOrdersTab').style.display = tab === 'orders' ? 'block' : 'none';
             document.getElementById('adminCardsTab').style.display = tab === 'cards' ? 'block' : 'none';
+            document.getElementById('adminBannersTab').style.display = tab === 'banners' ? 'block' : 'none';
+            document.getElementById('adminAppTab').style.display = tab === 'app' ? 'block' : 'none';
             document.getElementById('adminVisitsTab').style.display = tab === 'visits' ? 'block' : 'none';
             document.getElementById('adminBannedTab').style.display = tab === 'banned' ? 'block' : 'none';
 
             if (tab === 'orders') loadAdminOrders();
             if (tab === 'cards') renderAdminCardsList();
+            if (tab === 'banners') loadAdminBanners();
+            if (tab === 'app') populateAdminAppForm();
             if (tab === 'visits') loadVisits();
             if (tab === 'banned') loadBanned();
         }
@@ -1218,33 +1285,10 @@
         async function adminAction(docId, action) {
             let msg = prompt(action === 'accept' ? "اكتب كود البطاقة للزبون:" : "اكتب سبب الرفض:");
             if(msg !== null) { 
-                
                 await db.collection("orders").doc(docId).update({ 
                     status: action === 'accept' ? 'completed' : 'rejected', 
                     adminMessage: msg 
                 }); 
-                
-                if (action === 'accept') {
-                    const orderDoc = await db.collection("orders").doc(docId).get();
-                    const orderData = orderDoc.data();
-                    
-                    if (orderData.userId) {
-                        let pointsInput = prompt("كم عدد النقاط التي تريد منحها للزبون مكافأةً لشرائه؟ (اتركه 0 إذا لم ترد إضافة نقاط)", "50");
-                        let pointsToAdd = parseInt(pointsInput) || 0;
-                        
-                        if (pointsToAdd > 0) {
-                            const userRef = db.collection('users').doc(orderData.userId);
-                            await db.runTransaction(async (transaction) => {
-                                const userDoc = await transaction.get(userRef);
-                                if (userDoc.exists) {
-                                    const newPoints = (userDoc.data().points || 0) + pointsToAdd;
-                                    transaction.update(userRef, { points: newPoints });
-                                }
-                            });
-                        }
-                    }
-                }
-                
                 showToast(); 
                 loadAdminOrders(); 
             }
@@ -1359,16 +1403,112 @@
                 }
 
                 cancelEdit();
-                renderAdminCardsList(); applyLanguage(currentLang);
+                localStorage.setItem('volt_cached_products', JSON.stringify(products)); renderAdminCardsList(); applyLanguage(currentLang);
             } catch (err) { alert('خطأ أثناء الحفظ! تأكد من جودة الإنترنت.'); console.error(err); } finally { btn.innerText = originalText; }
         });
+
+
+        function previewBannerUrl(url) {
+            const preview = document.getElementById('bannerUrlPreview');
+            const trimmed = url.trim();
+            if (trimmed && (trimmed.startsWith('http://') || trimmed.startsWith('https://'))) {
+                preview.src = trimmed;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function renderAdminBannersList() {
+            const list = document.getElementById('adminBannersList');
+            if (!banners || banners.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">لا توجد بنرات منشورة حالياً.</p>';
+                return;
+            }
+            list.innerHTML = banners.map(b => `
+                <div style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden;">
+                    <img src="${b.imgUrl}" alt="Banner" style="width: 100%; height: 120px; object-fit: cover; display: block;">
+                    <div style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div style="overflow: hidden;">
+                            <div style="color: var(--text-main); font-weight: bold; font-size: 0.95rem;">${b.title || 'بدون عنوان'}</div>
+                            ${b.desc ? `<div style="color: var(--text-muted); font-size: 0.8rem;">${b.desc}</div>` : ''}
+                            <div style="color: var(--primary); font-size: 0.75rem; direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;">${b.imgUrl}</div>
+                        </div>
+                        <button onclick="deleteBanner('${b.id}')" style="background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; flex-shrink: 0;">
+                            <i class="fa-solid fa-trash"></i> إزالة
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadAdminBanners() {
+            const list = document.getElementById('adminBannersList');
+            list.innerHTML = '<div style="text-align:center; padding:20px;"><i class="fa-solid fa-spinner fa-spin fa-2x" style="color:#ec4899"></i></div>';
+            await loadBannersFromFirebase();
+            renderAdminBannersList();
+        }
+
+        document.getElementById('addBannerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('addBannerBtn');
+            const origText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = '⏳ جاري النشر...';
+
+            try {
+                const imgUrl = document.getElementById('bannerImgUrl').value.trim();
+                const title = document.getElementById('bannerTitle').value.trim();
+                const desc = document.getElementById('bannerDesc').value.trim();
+                const id = Date.now().toString();
+
+                const bannerData = {
+                    id: id,
+                    imgUrl: imgUrl,
+                    title: title,
+                    desc: desc,
+                    createdAt: Date.now()
+                };
+
+                await db.collection("banners").doc(id).set(bannerData);
+                banners.unshift(bannerData);
+                localStorage.setItem('volt_cached_banners', JSON.stringify(banners));
+
+                document.getElementById('addBannerForm').reset();
+                document.getElementById('bannerUrlPreview').style.display = 'none';
+                renderBanners();
+                renderAdminBannersList();
+                showToast("تم نشر البنر في المتجر! 🖼️");
+            } catch (err) {
+                console.error(err);
+                alert("حدث خطأ أثناء نشر البنر.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = origText;
+            }
+        });
+
+        async function deleteBanner(id) {
+            if (!confirm("هل أنت متأكد من إزالة هذا البنر من المتجر؟")) return;
+            try {
+                await db.collection("banners").doc(id.toString()).delete();
+                banners = banners.filter(b => b.id.toString() !== id.toString());
+                localStorage.setItem('volt_cached_banners', JSON.stringify(banners));
+                renderBanners();
+                renderAdminBannersList();
+                showToast("تمت إزالة البنر بنجاح!");
+            } catch (err) {
+                console.error(err);
+                alert("حدث خطأ أثناء إزالة البنر.");
+            }
+        }
 
         async function deleteCard(id) {
             if(confirm("هل أنت متأكد من حذف هذه البطاقة؟")) {
                 try {
                     await db.collection("products").doc(id.toString()).delete();
                     products = products.filter(p => p.id.toString() !== id.toString());
-                    renderAdminCardsList(); applyLanguage(currentLang); showToast("تم الحذف!");
+                    localStorage.setItem('volt_cached_products', JSON.stringify(products)); renderAdminCardsList(); applyLanguage(currentLang); showToast("تم الحذف!");
                 } catch(e) { alert('خطأ'); }
             }
         }
@@ -1419,7 +1559,8 @@
         }
 
         async function banUser(ip, info) {
-            if(confirm(`هل أنت متأكد من حظر الـ IP: ${ip}؟\nلن يتمكن من فتح الموقع نهائياً.`)) {
+            if(confirm(`هل أنت متأكد من حظر الـ IP: ${ip}؟
+لن يتمكن من فتح الموقع نهائياً.`)) {
                 await db.collection("banned_ips").doc(ip).set({ ip: ip, info: info, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
                 showToast("تم حظر الزائر بنجاح!");
             }
@@ -1454,6 +1595,8 @@
         function openPurchaseSheet(name, price, currency, category) {
             selectedProductCategory = category;
             document.getElementById('selectedCard').value = `${name} - ${price}`;
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('successSection').style.display = 'none';
             
             const targetGroup = document.getElementById('targetAccountGroup');
             if (category === 'boosting' || category === 'stores') {
@@ -1469,22 +1612,33 @@
 
         document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btnSpan = document.getElementById('btnText'); const originalText = btnSpan.innerText;
-            const transferPhoneInput = document.getElementById('transferPhone'); const phoneErrorMsg = document.getElementById('phoneErrorMsg');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnSpan = document.getElementById('btnText');
+            const originalText = btnSpan.innerText;
+            const transferPhoneInput = document.getElementById('transferPhone');
+            const phoneErrorMsg = document.getElementById('phoneErrorMsg');
             const fileInput = document.getElementById('receiptImg');
+            const rawPhone = transferPhoneInput.value.trim();
             
             const phoneRegex = /^077\d{8}$/;
-            if (!phoneRegex.test(transferPhoneInput.value)) {
-                phoneErrorMsg.style.display = 'block'; transferPhoneInput.style.borderColor = 'var(--danger)';
-                transferPhoneInput.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return;
+            if (!phoneRegex.test(rawPhone)) {
+                phoneErrorMsg.style.display = 'block';
+                transferPhoneInput.style.borderColor = 'var(--danger)';
+                transferPhoneInput.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+                return;
             }
 
-            btnSpan.innerText = '⏳ جاري الإرسال...';
+            clearPhoneError();
+            submitBtn.disabled = true;
+            btnSpan.innerText = currentLang === 'ar' ? '⏳ جاري الإرسال...' : '⏳ Sending...';
+
             const orderID = generateOrderID();
             let cardDetails = document.getElementById('selectedCard').value;
-            const targetAccount = document.getElementById('targetAccount').value; 
+            const targetAccount = document.getElementById('targetAccount').value.trim();
 
-            if (selectedProductCategory === 'boosting' || selectedProductCategory === 'stores') cardDetails += ` | اليوزر/الرابط: ${targetAccount}`;
+            if (selectedProductCategory === 'boosting' || selectedProductCategory === 'stores') {
+                cardDetails += ` | اليوزر/الرابط: ${targetAccount}`;
+            }
             const finalCardDetails = `[${orderID}] ${cardDetails} | IP: ${clientIP}`;
 
             try {
@@ -1493,23 +1647,36 @@
                 const imgRes = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
                 const imgData = await imgRes.json();
                 if (!imgData.success) throw new Error('ImgBB Failed');
-                
+
                 const orderData = {
-                    id: orderID, type: 'order', cardDetails: finalCardDetails, userName: document.getElementById('userName').value, 
-                    transferPhone: transferPhoneInput.value, imageUrl: imgData.data.url, status: 'pending', adminMessage: '', timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    id: orderID,
+                    type: 'order',
+                    cardDetails: finalCardDetails,
+                    userName: document.getElementById('userName').value.trim(),
+                    transferPhone: rawPhone,
+                    imageUrl: imgData.data.url,
+                    status: 'pending',
+                    adminMessage: '',
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 };
 
-                if (auth.currentUser && auth.currentUser.emailVerified) {
-                    orderData.userId = auth.currentUser.uid;
-                }
-
                 await db.collection("orders").doc(orderID).set(orderData);
-                
                 saveOrderToHistory(document.getElementById('selectedCard').value.split('-')[0].trim(), orderID);
 
-                document.getElementById('formSection').style.display = 'none'; document.getElementById('successSection').style.display = 'block';
-                document.getElementById('successOrderId').innerText = orderID; triggerConfetti(); 
-            } catch (err) { alert('حدث خطأ أثناء الإرسال'); console.error(err); } finally { btnSpan.innerText = originalText; }
+                document.getElementById('checkoutForm').reset();
+                document.getElementById('imagePreview').style.display = 'none';
+
+                document.getElementById('formSection').style.display = 'none';
+                document.getElementById('successSection').style.display = 'block';
+                document.getElementById('successOrderId').innerText = orderID;
+                triggerConfetti();
+            } catch (err) {
+                console.error(err);
+                alert(currentLang === 'ar' ? 'حدث خطأ أثناء الإرسال، حاول مجدداً.' : 'Error sending order, please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                btnSpan.innerText = originalText;
+            }
         });
 
         document.getElementById('customRequestForm').addEventListener('submit', async (e) => {
@@ -1521,10 +1688,6 @@
                     id: orderID, type: 'custom', customName: `[خاص: ${orderID}] ${customName} | IP: ${clientIP}`,
                     customContact: document.getElementById('customContact').value, status: 'pending', adminMessage: '', timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 };
-
-                if (auth.currentUser && auth.currentUser.emailVerified) {
-                    orderData.userId = auth.currentUser.uid;
-                }
 
                 await db.collection("orders").doc(orderID).set(orderData);
                 
