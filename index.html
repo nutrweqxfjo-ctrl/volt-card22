@@ -565,7 +565,7 @@
 
     <script>
         // ⚠️ إعدادات الإدارة ⚠️
-        const ADMIN_EMAIL = "Owqnme@telegmail.com"; 
+        const ADMIN_EMAIL = "cardvoltqerl1@card.qerl"; 
 
         // إعدادات Firebase
         const firebaseConfig = {
@@ -1632,8 +1632,7 @@
         }
 
         async function banUser(ip, info) {
-            if(confirm(`هل أنت متأكد من حظر الـ IP: ${ip}؟
-لن يتمكن من فتح الموقع نهائياً.`)) {
+            if(confirm(`هل أنت متأكد من حظر الـ IP: ${ip}؟\nلن يتمكن من فتح الموقع نهائياً.`)) {
                 await db.collection("banned_ips").doc(ip).set({ ip: ip, info: info, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
                 showToast("تم حظر الزائر بنجاح!");
             }
@@ -1786,7 +1785,11 @@
             reader.onload = () => { img.src = reader.result; img.style.display = "block"; }; reader.readAsDataURL(file);
         }
 
-        init();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => { init(); });
+        } else {
+            init();
+        }
     </script>
 </body>
-</html>
+                    </html>
