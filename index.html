@@ -1021,7 +1021,7 @@
                     products = [...defaultProducts];
                 } else {
                     products = [];
-                    snapshot.forEach(doc => { products.push(doc.data()); });
+                    snapshot.forEach(doc => { products.push({ ...doc.data(), _docId: doc.id }); });
                 }
                 localStorage.setItem('volt_cached_products', JSON.stringify(products));
                 applyLanguage(currentLang);
@@ -1328,16 +1328,35 @@
 
         async function loadAdminOrders() {
             const list = document.getElementById('adminOrdersList');
-            list.innerHTML = 'جاري التحميل...';
+            list.innerHTML = '<div style="text-align:center; padding:20px;"><i class="fa-solid fa-spinner fa-spin fa-2x" style="color:var(--primary)"></i></div>';
             try {
-                const snapshot = await db.collection("orders").orderBy("timestamp", "desc").get();
+                let docsList = [];
+                try {
+                    const snapshot = await db.collection("orders").orderBy("timestamp", "desc").get();
+                    snapshot.forEach(doc => docsList.push({ docId: doc.id, ...doc.data() }));
+                } catch (orderErr) {
+                    console.warn("Fallback to unordered orders query:", orderErr);
+                    const snapshot = await db.collection("orders").get();
+                    snapshot.forEach(doc => docsList.push({ docId: doc.id, ...doc.data() }));
+                    docsList.sort((a, b) => {
+                        const ta = a.timestamp && a.timestamp.toMillis ? a.timestamp.toMillis() : 0;
+                        const tb = b.timestamp && b.timestamp.toMillis ? b.timestamp.toMillis() : 0;
+                        return tb - ta;
+                    });
+                }
+
+                if (docsList.length === 0) {
+                    list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:20px;">لا توجد طلبات حالياً.</p>';
+                    return;
+                }
+
                 let html = '';
-                snapshot.forEach((doc) => {
-                    const d = doc.data();
+                docsList.forEach((d) => {
+                    const safeDocId = d.docId || d.id;
                     html += `
                     <div class="order-item" style="border: 1px solid ${d.status==='pending'?'var(--primary)':'var(--border-color)'}">
-                        <h3 style="color:var(--primary); margin-bottom:10px;">${d.type === 'order' ? 'طلب شراء' : 'طلب خاص'} #${d.id}</h3>
-                        <p style="color:var(--text-main); margin-bottom:5px;">👤 <b>التفاصيل:</b> ${d.cardDetails || d.customName}</p>
+                        <h3 style="color:var(--primary); margin-bottom:10px;">${d.type === 'order' ? 'طلب شراء' : 'طلب خاص'} #${d.id || safeDocId}</h3>
+                        <p style="color:var(--text-main); margin-bottom:5px;">👤 <b>التفاصيل:</b> ${d.cardDetails || d.customName || '-'}</p>
                         ${d.userName ? `<p style="color:var(--text-muted); margin-bottom:5px;">👤 <b>الاسم:</b> ${d.userName}</p>` : ''}
                         ${d.transferPhone ? `<p style="color:var(--text-muted); margin-bottom:5px;">📞 <b>الرقم:</b> <a href="tel:${d.transferPhone}" style="color:var(--text-main);">${d.transferPhone}</a></p>` : ''}
                         ${d.customContact ? `<p style="color:var(--text-muted); margin-bottom:5px;">📞 <b>التواصل:</b> ${d.customContact}</p>` : ''}
@@ -1345,14 +1364,22 @@
                         <p style="margin-bottom:10px; margin-top:10px;">الحالة: <b>${d.status === 'completed' ? '✅ مكتمل' : d.status === 'rejected' ? '❌ مرفوض' : '⏳ قيد المراجعة'}</b></p>
                         ${d.status === 'pending' ? `
                         <div style="display:flex; gap:10px; margin-top:15px;">
-                            <button onclick="adminAction('${d.id}', 'accept')" class="btn-submit" style="margin-top:0; background:var(--success);">✅ قبول</button>
-                            <button onclick="adminAction('${d.id}', 'reject')" class="btn-submit" style="margin-top:0; background:var(--danger);">❌ رفض</button>
+                            <button onclick="adminAction('${safeDocId}', 'accept')" class="btn-submit" style="margin-top:0; background:var(--success);">✅ قبول</button>
+                            <button onclick="adminAction('${safeDocId}', 'reject')" class="btn-submit" style="margin-top:0; background:var(--danger);">❌ رفض</button>
                         </div>
                         ` : ''}
                     </div>`;
                 });
                 list.innerHTML = html;
-            } catch (e) { list.innerHTML = 'خطأ'; }
+            } catch (e) {
+                console.error("loadAdminOrders error:", e);
+                const reason = e && e.code === 'permission-denied'
+                    ? 'صلاحيات Firebase (Firestore Rules) تمنع قراءة الطلبات. تأكد من تسجيل الدخول بحساب الأدمن أو تحديث قواعد Firestore.'
+                    : (e && e.message ? e.message : 'خطأ غير معروف');
+                list.innerHTML = `<div style="background:rgba(239,68,68,0.1);border:1px solid var(--danger);color:var(--danger);padding:15px;border-radius:10px;text-align:center;">
+                    <b>حدث خطأ أثناء جلب الطلبات:</b><br><small style="direction:ltr;display:inline-block;margin-top:6px;">${reason}</small>
+                </div>`;
+            }
         }
         
         async function adminAction(docId, action) {
@@ -1436,48 +1463,74 @@
 
         document.getElementById('addCardForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const btn = document.getElementById('addCardBtn'); const originalText = btn.innerText; btn.innerText = '⏳ جاري الحفظ...';
+            const btn = document.getElementById('addCardBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '⏳ جاري الحفظ...';
 
             try {
-                const editId = document.getElementById('editCardId').value;
+                const editId = document.getElementById('editCardId').value.trim();
                 const isEdit = editId !== "";
                 const fileInput = document.getElementById('newCardImg');
-                let imageUrl = '';
+                const existingCard = isEdit ? products.find(p => p.id.toString() === editId) : null;
+                let imageUrl = existingCard ? (existingCard.img || '') : '';
 
                 if (fileInput.files && fileInput.files.length > 0) {
-                    const formData = new FormData(); formData.append('image', fileInput.files[0]);
+                    const formData = new FormData();
+                    formData.append('image', fileInput.files[0]);
                     const imgRes = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: formData });
                     const imgData = await imgRes.json();
-                    if (!imgData.success) throw new Error('ImgBB Failed');
+                    if (!imgData.success) throw new Error('فشل رفع الصورة إلى ImgBB');
                     imageUrl = imgData.data.url;
-                } else if (isEdit) {
-                    const existingCard = products.find(p => p.id.toString() === editId);
-                    imageUrl = existingCard ? existingCard.img : '';
                 }
 
                 const cat = document.getElementById('newCardCat').value;
-                const catNameAr = document.querySelector(`#newCardCat option[value="${cat}"]`).innerText;
-                const newId = isEdit ? editId : Date.now().toString();
+                const catOption = document.querySelector(`#newCardCat option[value="${cat}"]`);
+                const catNameAr = catOption ? catOption.innerText : cat;
+                const docIdStr = isEdit ? (existingCard && existingCard._docId ? existingCard._docId : editId.toString()) : Date.now().toString();
+                const finalIdField = isEdit && existingCard ? existingCard.id : docIdStr;
+
                 const cardData = {
-                    id: newId, category: cat, img: imageUrl, price: parseInt(document.getElementById('newCardPrice').value), badge: false,
-                    ar: { name: document.getElementById('newCardNameAr').value, cat: catNameAr },
-                    en: { name: document.getElementById('newCardNameEn').value, cat: cat }
+                    id: finalIdField,
+                    category: cat,
+                    img: imageUrl,
+                    price: parseInt(document.getElementById('newCardPrice').value, 10) || 0,
+                    badge: existingCard ? !!existingCard.badge : false,
+                    ar: { name: document.getElementById('newCardNameAr').value.trim(), cat: catNameAr },
+                    en: { name: document.getElementById('newCardNameEn').value.trim(), cat: cat }
                 };
 
-                await db.collection("products").doc(newId).set(cardData);
-                
-                if(isEdit) {
+                await db.collection("products").doc(docIdStr).set(cardData, { merge: true });
+
+                const cachedItem = { ...cardData, _docId: docIdStr };
+                if (isEdit) {
                     const index = products.findIndex(p => p.id.toString() === editId);
-                    if(index !== -1) products[index] = cardData;
-                    showToast("تم التعديل بنجاح!");
+                    if (index !== -1) products[index] = cachedItem;
+                    else products.push(cachedItem);
+                    showToast("تم التعديل بنجاح! ✅");
                 } else {
-                    products.push(cardData);
-                    showToast("تمت الإضافة بنجاح!");
+                    products.push(cachedItem);
+                    showToast("تمت الإضافة بنجاح! ✅");
                 }
 
                 cancelEdit();
-                localStorage.setItem('volt_cached_products', JSON.stringify(products)); renderAdminCardsList(); applyLanguage(currentLang);
-            } catch (err) { alert('خطأ أثناء الحفظ! تأكد من جودة الإنترنت.'); console.error(err); } finally { btn.innerText = originalText; }
+                localStorage.setItem('volt_cached_products', JSON.stringify(products));
+                renderAdminCardsList();
+                applyLanguage(currentLang);
+            } catch (err) {
+                console.error("Save card error:", err);
+                const reason = err && err.code === 'permission-denied'
+                    ? 'صلاحيات Firebase (Firestore Rules) تمنع التعديل! تأكد من تسجيل الدخول بحساب الأدمن أو السماح بالكتابة في مجموعة products.'
+                    : (err && err.message ? err.message : 'تأكد من جودة الإنترنت.');
+                alert('حدث خطأ أثناء الحفظ: ' + reason);
+            } finally {
+                btn.disabled = false;
+                if (document.getElementById('editCardId').value === "") {
+                    btn.innerHTML = '➕ نشر البطاقة في المتجر';
+                } else {
+                    btn.innerHTML = originalHtml;
+                }
+            }
         });
 
 
@@ -1579,10 +1632,15 @@
         async function deleteCard(id) {
             if(confirm("هل أنت متأكد من حذف هذه البطاقة؟")) {
                 try {
-                    await db.collection("products").doc(id.toString()).delete();
+                    const target = products.find(p => p.id.toString() === id.toString());
+                    const docIdStr = target && target._docId ? target._docId : id.toString();
+                    await db.collection("products").doc(docIdStr).delete();
                     products = products.filter(p => p.id.toString() !== id.toString());
                     localStorage.setItem('volt_cached_products', JSON.stringify(products)); renderAdminCardsList(); applyLanguage(currentLang); showToast("تم الحذف!");
-                } catch(e) { alert('خطأ'); }
+                } catch(e) {
+                    console.error(e);
+                    alert('خطأ أثناء الحذف: ' + (e && e.message ? e.message : ''));
+                }
             }
         }
 
